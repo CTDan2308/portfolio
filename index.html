@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ sưu tập sản phẩm tự làm</title>
+<meta name="description" content="Bộ sưu tập các công cụ và sản phẩm số do CEO Learn to Leap tự tay làm ra, 2020–2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="wordmark" href="#top" data-owner>Chủ nhân</a>
+  <nav aria-label="Chính">
+    <a href="#work">Bộ sưu tập</a>
+    <a href="#about">Giới thiệu</a>
+    <a href="#contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="stage" id="stage">
+      <div class="ring" id="ring"></div>
+    </div>
+    <div class="core">
+      <h1 id="h1"><span class="line"><span id="h1a">70 sản phẩm</span></span><span class="line"><span>tự tay làm ra</span></span></h1>
+      <p class="sub" id="sub" aria-live="polite">Công cụ quản trị, giáo dục, hồ sơ thầu và đời sống do một CEO tự viết.</p>
+      <a class="btn" href="#work">Xem bộ sưu tập</a>
+    </div>
+    <div class="scrub">
+      <label for="time">Dòng thời gian</label>
+      <input type="range" id="time" min="0" max="83" value="83" step="1">
+      <output id="timeOut" for="time"></output>
+    </div>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="workH">
+    <h2 id="workH">Bộ sưu tập</h2>
+    <div class="filters" role="group" aria-label="Lọc theo lĩnh vực" id="filters"></div>
+    <div class="scatter" id="scatter"></div>
+    <h3 class="idx-h" id="idxH">Toàn bộ danh mục</h3>
+    <ul class="index" id="index" aria-labelledby="idxH"></ul>
+    <div class="peek" id="peek" aria-hidden="true"></div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="aboutH">
+    <h2 id="aboutH">Người làm ra chúng</h2>
+    <div class="about-grid">
+      <p class="lead" id="aboutLead"></p>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <ul class="areas" id="areas"></ul>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contactH">
+    <h2 id="contactH">Muốn xem mã nguồn hay cùng làm một công cụ?</h2>
+    <a class="display-link" href="https://github.com/CTDan2308" rel="noopener">github.com/CTDan2308</a>
+    <div class="corners">
+      <p>Learn to Leap · Hà Nội</p>
+      <p><a href="https://github.com/LearntoLeap" rel="noopener">GitHub LearntoLeap</a> · <a href="https://learntoleap.vn" rel="noopener">learntoleap.vn</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img id="footImg" alt="" width="1440" height="900" loading="lazy">
+  <div class="foot-top">
+    <a href="#work">Bộ sưu tập</a>
+    <a href="#about">Giới thiệu</a>
+    <a href="https://github.com/LearntoLeap" rel="noopener">GitHub</a>
+  </div>
+  <p class="foot-name" data-owner>Chủ nhân</p>
+  <p class="legal">© 2020–2026 <span data-owner></span> · Learn to Leap. Ảnh chụp màn hình là sản phẩm của chính tác giả.</p>
+</footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <div class="d-media" id="dMedia"></div>
+  <div class="d-body">
+    <h2 id="dTitle"></h2>
+    <p class="d-date" id="dDate"></p>
+    <p id="dBlurb"></p>
+    <p class="d-tech" id="dTech"></p>
+    <p id="dLink"></p>
+  </div>
+  <button class="d-close" id="dClose" aria-label="Đóng">Đóng</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module">
+// Hero ring as a real Three.js scene. Inline on purpose: module files cannot load from file://.
+import * as THREE from "three";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ready = () => new Promise((r) => (window.RING ? r() : addEventListener("ring-ready", r, { once: true })));
+await ready();
+const stage = document.getElementById("stage");
+let renderer;
+// file:// taints image textures for WebGL, so there the DOM ring is used
+if (location.protocol !== "file:") try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { renderer = null; }
+if (renderer) {
+  const R = window.RING;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.prepend(renderer.domElement);
+  stage.classList.add("gl");
+  R.frames.forEach((f) => (f.el.innerHTML = ""));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const group = new THREE.Group();
+  scene.add(group);
+  const cats = { ops: "#24302c", edu: "#2b3024", bid: "#302c24", life: "#302628", ai: "#232e34" };
+
+  function cover(p) {
+    const c = document.createElement("canvas"); c.width = 640; c.height = 480;
+    const x = c.getContext("2d");
+    x.fillStyle = cats[p.cat] || "#1f2725"; x.fillRect(0, 0, 640, 480);
+    x.fillStyle = "#e3e2da"; x.font = "400 64px Archivo, sans-serif";
+    const words = p.title.split(" "), lines = [""];
+    for (const w of words) { const t = (lines.at(-1) + " " + w).trim(); if (x.measureText(t).width > 560 && lines.at(-1)) lines.push(w); else lines[lines.length - 1] = t; }
+    lines.slice(-4).reverse().forEach((l, i) => x.fillText(l, 40, 440 - i * 66));
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const loader = new THREE.TextureLoader();
+  function tex(p, mat, aspect) {
+    const fit = (t) => { // crop the 16:10 shot to the frame, anchored top-left
+      t.colorSpace = THREE.SRGBColorSpace;
+      const ia = t.image.width / t.image.height;
+      if (ia > aspect) { t.repeat.set(aspect / ia, 1); t.offset.set(0, 0); } else { t.repeat.set(1, ia / aspect); t.offset.set(0, 1 - ia / aspect); }
+      mat.map = t; mat.needsUpdate = true;
+    };
+    mat.map = cover(p);
+    if (!p.shot) { document.fonts.ready.then(() => { mat.map = cover(p); mat.needsUpdate = true; }); return; }
+    loader.load(`shots/${p.shot}.jpg`, fit, undefined, () => loader.load(`shots/${p.shot}.png`, fit, undefined, () => {}));
+  }
+  const meshes = R.frames.map((f, i) => {
+    const tall = i % 3 === 1, w = tall ? 1.1 : 1.5, h = tall ? 1.47 : 1.125;
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, side: THREE.DoubleSide });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.userData = { f, a: f.a };
+    tex(f.p, mat, w / h);
+    group.add(m);
+    return m;
+  });
+
+  let hoverId = null, layout = {};
+  function size() {
+    const w = stage.clientWidth, h = stage.clientHeight, phone = w < 760;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    layout = phone ? { rx: 3.4, ry: 2.9, y: 0.7, z: 15, tilt: 0.55 } : { rx: 5.6, ry: 2.35, y: 0.15, z: 15, tilt: 0.28 };
+    camera.position.set(0, 0, layout.z);
+    meshes.forEach((m) => m.scale.setScalar(phone ? 0.8 : 1));
+  }
+  addEventListener("resize", size); size();
+
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  function hit(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    return ray.intersectObjects(meshes)[0]?.object;
+  }
+  stage.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || stage.classList.contains("dragging")) return;
+    const m = hit(e), id = m?.userData.f.p.id || null;
+    if (id !== hoverId) { hoverId = id; R.on(id); stage.style.cursor = id ? "pointer" : ""; }
+  });
+  stage.addEventListener("pointerleave", () => { hoverId = null; R.on(null); });
+  let dx = 0, sx = 0;
+  stage.addEventListener("pointerdown", (e) => { sx = e.clientX; dx = 0; });
+  stage.addEventListener("pointerup", (e) => {
+    dx = Math.abs(e.clientX - sx);
+    if (dx > 6) return;
+    const m = hit(e);
+    if (m) location.hash = `p=${m.userData.f.p.id}`;
+  });
+
+  const tmp = new THREE.Vector3();
+  function frame() {
+    const rot = R.rot(), focus = document.activeElement?.closest?.(".frame")?.dataset.id;
+    const active = hoverId || focus;
+    for (const m of meshes) {
+      const t = m.userData.a + rot, s = Math.sin(t);
+      // front of the ring (s > 0) sits low and near, back sits high and far
+      m.position.set(layout.rx * Math.cos(t), layout.y - s * layout.ry, s * 1.6);
+      m.rotation.set(0, 0, Math.cos(t) * s * -0.25);
+      const p = m.userData.f.p, on = R.lit(p);
+      const target = !on ? 0.14 : active && active !== p.id ? 0.45 : 1;
+      m.material.opacity += (target - m.material.opacity) * 0.15;
+      m.renderOrder = Math.round(s * 100);
+    }
+    group.rotation.x = 0;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
