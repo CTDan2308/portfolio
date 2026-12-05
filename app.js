@@ -109,7 +109,7 @@ function buildRing() {
   };
   place();
   requestAnimationFrame(tick);
-  // hooks for the Three.js scene in index.html (DOM frames stay as keyboard targets and the no-WebGL fallback)
+  // hooks for the Three.js scene in gallery.html (DOM frames stay as keyboard targets and the no-WebGL fallback)
   window.RING = { frames, rot: () => rot, on: (id) => { const f = frames.find((x) => x.p.id === id); f ? on(f.el) : off(); }, lit, onTime: null };
   window.dispatchEvent(new Event("ring-ready"));
 }
